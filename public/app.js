@@ -4,6 +4,7 @@
 
 const $ = (sel) => document.querySelector(sel);
 const CLAVE_CACHE = 'clima-huauchinango:ultimo';
+const DIAS_PRONOSTICO = 6; // hoy y los 5 días siguientes
 
 let datos = null;
 let fuente = 'ia';
@@ -135,7 +136,13 @@ function pintarHoras() {
   $('#horas').innerHTML = items.join('');
 }
 
+// Todas las fuentes se recortan a hoy + 5 días (también un análisis guardado de una versión anterior).
 function diasPorFuente() {
+  const hoy = hoyISO();
+  return diasDeLaFuente().filter((d) => d.fecha >= hoy).slice(0, DIAS_PRONOSTICO);
+}
+
+function diasDeLaFuente() {
   if (fuente === 'smn') {
     return datos.smn.map((d) => ({
       ...d,
@@ -145,7 +152,6 @@ function diasPorFuente() {
   }
   if (fuente === 'om') {
     const d = datos.openMeteo.diario;
-    const hoy = hoyISO();
     return d.time
       .map((fecha, i) => ({
         fecha,
@@ -155,8 +161,7 @@ function diasPorFuente() {
         lluviaMm: d.precipitation_sum[i],
         icono: wmo(d.weather_code[i])[0],
         nota: `${wmo(d.weather_code[i])[1]} · UV ${r(d.uv_index_max[i])} · ráfagas ${r(d.wind_gusts_10m_max[i])} km/h`,
-      }))
-      .filter((x) => x.fecha >= hoy);
+      }));
   }
   if (datos.ia?.dias) {
     return datos.ia.dias.map((d) => ({ ...d, icono: iconoTexto(d.cielo, d.niebla, d.probLluvia) }));
@@ -173,6 +178,10 @@ function pintarDias() {
     $('#dias').innerHTML = `<li class="vacio">Sin datos: ${esc(motivo)}.</li>`;
     return;
   }
+  const faltan = DIAS_PRONOSTICO - lista.length;
+  const avisoSmn = fuente === 'smn' && faltan > 0
+    ? `<li class="vacio">El SMN publica solo ${lista.length} días; para los ${faltan} restantes consulta IA u Open-Meteo.</li>`
+    : '';
   $('#dias').innerHTML = lista
     .map((d) => {
       const [nombre, corto] = nombreDia(d.fecha);
@@ -191,7 +200,7 @@ function pintarDias() {
           <div class="dia-nota">${chips}${esc(d.nota)}</div>
         </li>`;
     })
-    .join('');
+    .join('') + avisoSmn;
 }
 
 function pintarTodo() {

@@ -2,9 +2,9 @@
 
 App móvil (PWA) con el pronóstico del clima para Huauchinango, Puebla.
 
-- **Open-Meteo**: condiciones actuales, 48 h por hora y 7 días, y por separado los modelos ECMWF, GFS, ICON y GEM.
-- **SMN / CONAGUA**: pronóstico oficial por municipio (estado 21, municipio 71), 4 días.
-- **Gemini**: compara las fuentes, corrige sesgos conocidos de la Sierra Norte (lluvia orográfica, niebla, nortes) y entrega un pronóstico consensuado con nivel de confianza, alertas y recomendaciones.
+- **Open-Meteo**: condiciones actuales, 48 h por hora y el pronóstico de hoy y los 5 días siguientes, y por separado los modelos ECMWF, GFS, ICON y GEM.
+- **SMN / CONAGUA**: pronóstico oficial por municipio (estado 21, municipio 71); publica 4 días.
+- **Gemini**: compara las fuentes, corrige sesgos conocidos de la Sierra Norte (lluvia orográfica, niebla, nortes) y entrega un pronóstico consensuado de hoy y 5 días con nivel de confianza, alertas y recomendaciones.
 
 **Sitio:** https://dsaucedol14.github.io/clima-huauchinango/
 
